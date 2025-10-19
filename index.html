@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời chúc 20/10 Đặc Biệt</title>
+    
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #input-scene {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+        #input-scene h1 { color: #d81b60; margin-top: 0; }
+        #name {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #d81b60;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover { background-color: #c2185b; transform: scale(1.05); }
+        #card-scene {
+            display: none;
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            perspective: 1500px;
+            transition: opacity 0.5s ease-in;
+            box-sizing: border-box;
+            max-height: 90vh;
+            overflow: hidden;
+        }
+        .greeting-content {
+            background: white;
+            padding: 40px;
+            padding-top: 60px;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            text-align: center;
+            position: relative;
+            z-index: 5;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 1s ease-in 0.5s, transform 1s ease-in 0.5s;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .greeting-content.show { opacity: 1; transform: scale(1); }
+        #greeting-text {
+            text-align: left;
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: #333;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+        .envelope-back {
+            background: #f06292;
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            position: absolute;
+            top: 100px;
+            left: 0;
+            z-index: 10;
+            /* DÒNG NÀY ĐỂ ẨN NỀN HỒNG THEO YÊU CẦU TRƯỚC CỦA BẠN */
+            display: none; 
+        }
+        .letter {
+            background: #fffde7;
+            width: 90%;
+            height: 250px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            position: absolute;
+            top: 20px;
+            left: 5%;
+            z-index: 20;
+            cursor: pointer;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .letter::before { content: "💌"; font-size: 50px; }
+        .letter::after {
+            content: "Click để mở thư nhé!";
+            font-weight: bold;
+            color: #ad1457;
+            margin-top: 10px;
+        }
+        .letter.open { transform: translateY(-280px); }
+        .letter.open::before, .letter.open::after { display: none; }
+        
+        /* --- ĐÂY LÀ PHẦN CODE MỚI CHO TRÁI TIM --- */
+        .static-heart-container {
+            margin-top: 40px; /* Khoảng cách với lời chúc */
+            margin-bottom: 20px;
+        }
+        /* Tạo hình trái tim bằng CSS */
+        .static-heart {
+            width: 120px;
+            height: 120px;
+            background: #e91e63;
+            position: relative;
+            transform: rotate(-45deg);
+            margin: 50px auto 0; /* Căn giữa */
+        }
+        .static-heart::before,
+        .static-heart::after {
+            content: "";
+            width: 120px;
+            height: 120px;
+            background: #e91e63;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .static-heart::before { top: -60px; left: 0; }
+        .static-heart::after { top: 0; left: 60px; }
+
+        /* Tên nằm bên trong trái tim */
+        #name-in-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            /* Xoay ngược lại 45 độ để chữ thẳng */
+            transform: translate(-50%, -50%) rotate(45deg); 
+            color: white;
+            font-size: 22px; 
+            font-weight: bold;
+            text-align: center;
+            width: 120px; 
+            z-index: 100;
+            word-wrap: break-word; /* Để tên dài tự xuống dòng */
+        }
+        /* --- KẾT THÚC CODE MỚI --- */
+
+    </style>
+</head>
+<body>
+
+    <div id="input-scene">
+        <h1>Món quà 20/10</h1>
+        <p>Gửi tặng điều đặc biệt này đến ai đó?</p>
+        <input type="text" id="name" placeholder="Nhập tên của người ấy...">
+        <button onclick="showCard()">Tạo lời chúc!</button>
+    </div>
+
+    <div id="card-scene">
+        <div class="greeting-content" id="greeting-content">
+            <p id="greeting-text"></p>
+            
+            <div class="static-heart-container">
+                <div class="static-heart">
+                    <span id="name-in-heart"></span>
+                </div>
+            </div>
+            
+        </div>
+        <div class="envelope-wrapper">
+            <div class="envelope-back"></div>
+            <div class="letter" id="letter"></div>
+        </div>
+    </div>
+    
+    <script>
+        const inputScene = document.getElementById('input-scene');
+        const cardScene = document.getElementById('card-scene');
+        const letter = document.getElementById('letter');
+        const greetingContent = document.getElementById('greeting-content');
+        const nameInput = document.getElementById('name');
+        const greetingTextEl = document.getElementById('greeting-text');
+        
+        /* THAY ĐỔI JAVASCRIPT: Lấy tên trong tim thay vì tên xoay */
+        const nameInHeartEl = document.getElementById('name-in-heart');
+
+        function showCard() {
+            const name = nameInput.value.trim();
+            if (name === "") {
+                alert("Bạn ơi, nhập tên vào đã nhé!");
+                return;
+            }
+            const greetingMessage = `Chúc ${name} 20/10 thật vui vẻ, luôn xinh đẹp, rạng rỡ và tràn đầy năng lượng nhé! Hy vọng hôm nay cậu sẽ nhận được thật nhiều lời chúc dễ thương, những món quà ý nghĩa và cả những niềm vui bất ngờ. Cậu xứng đáng với tất cả những điều tốt đẹp nhất vì cậu luôn biết cách mang lại niềm vui cho mọi người xung quanh.\n\nChúc cậu không chỉ hôm nay mà mỗi ngày đều mỉm cười thật tươi, tự tin, mạnh mẽ, và luôn được yêu thương theo cách cậu xứng đáng. Mong rằng mọi ước mơ của cậu sẽ sớm thành hiện thực — dù nhỏ hay lớn, đều có người ở bên ủng hộ và cùng cậu đi qua.`;
+            greetingTextEl.innerText = greetingMessage;
+            greetingTextEl.innerHTML = greetingTextEl.innerHTML.replace(name, `<strong>${name}</strong>`);
+            
+            /* THAY ĐỔI JAVASCRIPT: Gán tên vào trái tim */
+            nameInHeartEl.innerText = name;
+            
+            inputScene.style.opacity = '0';
+            inputScene.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+                inputScene.style.display = 'none';
+                cardScene.style.display = 'block';
+                setTimeout(() => {
+                    cardScene.style.opacity = '1';
+                }, 50);
+            }, 500);
+        }
+        letter.onclick = function() {
+            this.classList.add('open');
+            greetingContent.classList.add('show');
+        }
+    </script>
+</body>
+</html>
